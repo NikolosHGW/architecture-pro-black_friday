@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net" type="device" version="26.0.0">
+  <diagram id="replication" name="Page-1">
+    <mxGraphModel dx="940" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="shard1" value="MongoDB&lt;br&gt;Shard 1&lt;br&gt;(shard_1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;fontColor=#000000;strokeWidth=1;dashed=1;dashPattern=3 3;verticalAlign=top;spacingTop=5;fontFamily=Arial;fontSize=12;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="550" y="60" width="270" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="shard2" value="MongoDB&lt;br&gt;Shard 2&lt;br&gt;(shard_2)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;fontColor=#000000;strokeWidth=1;dashed=1;dashPattern=3 3;verticalAlign=top;spacingTop=5;fontFamily=Arial;fontSize=12;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="550" y="535" width="270" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="pymongo-api" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="410" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="MongoDB&lt;br&gt;Router&lt;br&gt;(mongos_router)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="410" width="100" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="config" value="MongoDB&lt;br&gt;Config&lt;br&gt;(configSrv)" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="415" y="220" width="70" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s11" value="Primary&lt;br&gt;(shard_1_1)" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1;" vertex="1" parent="shard1">
+          <mxGeometry x="100" y="200" width="70" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s12" value="Secondary&lt;br&gt;(shard_1_2)" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1;" vertex="1" parent="shard1">
+          <mxGeometry x="30" y="60" width="70" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s13" value="Secondary&lt;br&gt;(shard_1_3)" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1;" vertex="1" parent="shard1">
+          <mxGeometry x="170" y="60" width="70" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s21" value="Primary&lt;br&gt;(shard_2_1)" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1;" vertex="1" parent="shard2">
+          <mxGeometry x="100" y="90" width="70" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s22" value="Secondary&lt;br&gt;(shard_2_2)" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1;" vertex="1" parent="shard2">
+          <mxGeometry x="30" y="210" width="70" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s23" value="Secondary&lt;br&gt;(shard_2_3)" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1;" vertex="1" parent="shard2">
+          <mxGeometry x="170" y="210" width="70" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="api-router" value="" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="api" target="router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="router-config" value="" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="router" target="config">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="router-shard1" value="" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.2;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="router" target="shard1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="router-shard2" value="" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.83;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="router" target="shard2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="repl11-12" value="" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;exitX=0.2;exitY=0;exitPerimeter=0;entryX=0.77;entryY=1;entryPerimeter=0;" edge="1" parent="shard1" source="s11" target="s12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="repl11-13" value="" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;exitX=0.8;exitY=0;exitPerimeter=0;entryX=0.23;entryY=1;entryPerimeter=0;" edge="1" parent="shard1" source="s11" target="s13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="repl21-22" value="" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;exitX=0.17;exitY=1;exitPerimeter=0;entryX=0.85;entryY=0;entryPerimeter=0;" edge="1" parent="shard2" source="s21" target="s22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="repl21-23" value="" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;exitX=0.83;exitY=1;exitPerimeter=0;entryX=0.15;entryY=0;entryPerimeter=0;" edge="1" parent="shard2" source="s21" target="s23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
