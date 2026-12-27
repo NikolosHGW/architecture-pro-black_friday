@@ -1,0 +1,62 @@
+name: mongo-sharding
+
+x-healthcheck: &healthcheck
+  interval: 5s
+  timeout: 5s
+  retries: 20
+
+services:
+  configSrv:
+    image: mongo:8.0
+    command: mongod --configsvr --replSet config_server --port 27017 --bind_ip_all --dbpath /data/configdb
+    volumes:
+      - config-data:/data/configdb
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "mongosh", "--quiet", "--port", "27017", "--eval", "db.adminCommand({ping: 1})"]
+
+  shard1:
+    image: mongo:8.0
+    command: mongod --shardsvr --replSet shard1 --port 27018 --bind_ip_all
+    volumes:
+      - shard1-data:/data/db
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "mongosh", "--quiet", "--port", "27018", "--eval", "db.adminCommand({ping: 1})"]
+
+  shard2:
+    image: mongo:8.0
+    command: mongod --shardsvr --replSet shard2 --port 27019 --bind_ip_all
+    volumes:
+      - shard2-data:/data/db
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "mongosh", "--quiet", "--port", "27019", "--eval", "db.adminCommand({ping: 1})"]
+
+  mongos_router:
+    image: mongo:8.0
+    command: mongos --configdb config_server/configSrv:27017 --port 27020 --bind_ip_all
+    depends_on:
+      configSrv:
+        condition: service_healthy
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "mongosh", "--quiet", "--port", "27020", "--eval", "db.adminCommand({ping: 1})"]
+
+  pymongo_api:
+    image: kazhem/pymongo_api:1.0.0
+    depends_on:
+      - mongos_router
+    ports:
+      - "8080:8080"
+    environment:
+      MONGODB_URL: mongodb://mongos_router:27020
+      MONGODB_DATABASE_NAME: somedb
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/', timeout=3)"]
+
+volumes:
+  config-data:
+  shard1-data:
+  shard2-data:
